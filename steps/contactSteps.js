@@ -43,14 +43,15 @@ When('the user creates a new contact', async function () {
 
 Then('the contact should be displayed in the contact list', async function () {
 
-    const contactRow = this.page.locator('.contactTable');
+   const contactRow = this.page.locator('.contactTableBodyRow');
 
-    await expect(contactRow).toBeVisible();
+await expect(contactRow.first())
+    .toBeVisible({
+        timeout: 10000
+    });
 
-    await expect(contactRow)
-        .toContainText(this.contactData.firstName, {
-            timeout: 10000
-        });
+await expect(contactRow.first())
+    .toContainText(this.contactData.firstName);
 });
 
 When('the user edits the contact', async function () {
